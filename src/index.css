@@ -1,0 +1,264 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  /* Smooth focus outlines for keyboard users */
+  :focus-visible {
+    outline: 2px solid #007AFF;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pb-safe-modal {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Gentle tactile animations using compositor-only transform/opacity */
+@keyframes cadence-pop {
+  0% {
+    transform: scale(0.78);
+    opacity: 0.7;
+  }
+  60% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes cadence-burst {
+  0% {
+    transform: scale(0.65);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.58);
+    opacity: 0;
+  }
+}
+
+@keyframes cadence-check-draw {
+  0% {
+    stroke-dashoffset: 24;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes cadence-view-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cadence-bump {
+  0% {
+    transform: scale(0.92);
+  }
+  55% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes cadence-ring-celebrate {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.055);
+  }
+}
+
+/* Moving nav icon micro-animations */
+@keyframes cadence-icon-bounce {
+  0% {
+    transform: scale(0.84) translateY(2px);
+  }
+  55% {
+    transform: scale(1.12) translateY(-2px);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes cadence-icon-wiggle {
+  0% {
+    transform: rotate(0deg) scale(0.92);
+  }
+  35% {
+    transform: rotate(-10deg) scale(1.08);
+  }
+  70% {
+    transform: rotate(6deg) scale(1.04);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes cadence-icon-spin {
+  0% {
+    transform: rotate(-75deg) scale(0.9);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes cadence-icon-lift {
+  0% {
+    transform: scaleY(0.72) translateY(2px);
+  }
+  65% {
+    transform: scaleY(1.12) translateY(-1px);
+  }
+  100% {
+    transform: scaleY(1) translateY(0);
+  }
+}
+
+.animate-cadence-pop {
+  animation: cadence-pop 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-cadence-burst {
+  animation: cadence-burst 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-cadence-check-draw {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 0;
+  animation: cadence-check-draw 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-cadence-view-in {
+  animation: cadence-view-in 210ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-cadence-bump {
+  animation: cadence-bump 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-cadence-celebrate {
+  animation: cadence-ring-celebrate 2.2s ease-in-out infinite;
+}
+
+.animate-icon-today {
+  animation: cadence-icon-bounce 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-icon-calendar {
+  animation: cadence-icon-wiggle 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-icon-insights {
+  transform-origin: bottom center;
+  animation: cadence-icon-lift 340ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-icon-settings {
+  animation: cadence-icon-spin 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Smooth collapse when a habit row is deleted */
+.cadence-row-collapse {
+  transition: opacity 220ms ease, transform 220ms cubic-bezier(0.4, 0, 1, 1);
+  opacity: 0;
+  transform: scaleY(0.82) translateX(-14px);
+  pointer-events: none;
+}
+
+/* Optional progressive View Transition for circular theme toggle wipe */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cadence-pop,
+  .animate-cadence-burst,
+  .animate-cadence-check-draw,
+  .animate-cadence-view-in,
+  .animate-cadence-bump,
+  .animate-cadence-celebrate,
+  .animate-icon-today,
+  .animate-icon-calendar,
+  .animate-icon-insights,
+  .animate-icon-settings {
+    animation: none;
+  }
+  .cadence-row-collapse {
+    transition: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle custom scrollbars for horizontal date strip */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
