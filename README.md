@@ -14,6 +14,10 @@ Cadence is a personal habit-tracking Progressive Web App for creating routines, 
 - Export and import habit data as JSON backups.
 - Installable PWA with offline support through the service worker.
 
+## Sample data
+
+On a fresh browser, the demo starts with six example habits and generated history so the calendar, streaks and insights are visible immediately. This is sample data, not a record of anyone's activity. Changes are stored locally in the browser.
+
 ## Tech stack
 
 - React 19 and TypeScript
