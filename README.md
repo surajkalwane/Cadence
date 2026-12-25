@@ -1,6 +1,6 @@
 # Cadence — Offline-First Habit Tracker
 
-[**Open the live app**](https://cadence-habit-tracker-7584.ai.studio) · [Source code](https://github.com/surajkalwane/Cadence)
+[**Live Demo**](https://cadence-habit-tracker-7584.ai.studio) · [Source code](https://github.com/surajkalwane/Cadence)
 
 Cadence is a personal habit-tracking Progressive Web App for creating routines, recording completions, and reviewing consistency over time. Its current implementation stores habit data in the browser rather than a cloud account.
 
