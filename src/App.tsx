@@ -343,6 +343,15 @@ export default function App() {
           </div>
         ) : null}
 
+        <div
+          role="note"
+          className="mb-4 rounded-2xl border border-[#D8D8DE] bg-[#F7F7F9] px-4 py-3 text-[13px] leading-5 text-[#636366] dark:border-white/[0.08] dark:bg-[#1C1C1E] dark:text-[#AEAEB2]"
+        >
+          <span className="font-semibold text-[#1C1C1E] dark:text-[#F5F5F7]">Sample data:</span>{' '}
+          On a fresh browser, Cadence starts with six example habits and generated activity history.
+          These records are for preview only. Your changes are saved in this browser.
+        </div>
+
         <div key={view} className="animate-cadence-view-in">
           {view === 'today' ? (
             <TodayView
