@@ -1,8 +1,5 @@
 {
   "name": "Cadence — Habit Tracker",
   "description": "An offline-first personal habit tracker for creating routines, recording daily completions, and reviewing streaks and progress on the device.",
-  "requestFramePermissions": [],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
+  "requestFramePermissions": []
 }
