@@ -1,4 +1,4 @@
-import type { Habit, HabitLogs } from '../types/habit';
+import type { Habit, HabitLogs, HabitStore } from '../types/habit';
 import { addDays, getDayOfWeek, getLastNDays } from './dates';
 
 export function isHabitScheduledOn(habit: Habit, dateKey: string): boolean {
@@ -257,4 +257,36 @@ export function getOverallCurrentStreak(habits: Habit[], logs: HabitLogs, todayK
     }
   }
   return streak;
+}
+
+/** Replace an existing habit in place or append a newly created habit. */
+export function upsertHabit(habits: Habit[], habit: Habit): Habit[] {
+  const exists = habits.some((current) => current.id === habit.id);
+  return exists
+    ? habits.map((current) => (current.id === habit.id ? habit : current))
+    : [...habits, habit];
+}
+
+/** Remove a habit and its historical values without mutating the existing store. */
+export function removeHabitAndLogs(store: HabitStore, habitId: string): HabitStore {
+  const nextLogs: HabitStore['logs'] = {};
+
+  for (const [dateKey, entry] of Object.entries(store.logs)) {
+    if (!(habitId in entry)) {
+      nextLogs[dateKey] = entry;
+      continue;
+    }
+
+    const remaining = { ...entry };
+    delete remaining[habitId];
+    if (Object.keys(remaining).length > 0) {
+      nextLogs[dateKey] = remaining;
+    }
+  }
+
+  return {
+    ...store,
+    habits: store.habits.filter((habit) => habit.id !== habitId),
+    logs: nextLogs,
+  };
 }
