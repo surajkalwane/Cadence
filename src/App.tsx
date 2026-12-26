@@ -17,9 +17,17 @@ import { TodayView } from './components/TodayView';
 import { createSeedStore } from './data/seed';
 import { useOnlineStatus } from './hooks/useOnlineStatus';
 import { usePWAInstall } from './hooks/usePWAInstall';
-import type { AppSettings, AppView, Habit, HabitStore } from './types/habit';
+import type { AppSettings, AppView, Habit } from './types/habit';
 import { getTodayKey } from './utils/dates';
-import { getDaySummary, getHabitProgressOn, isHabitCompletedOn, stepHabitValue, toggleHabit } from './utils/habits';
+import {
+  getDaySummary,
+  getHabitProgressOn,
+  isHabitCompletedOn,
+  removeHabitAndLogs,
+  stepHabitValue,
+  toggleHabit,
+  upsertHabit,
+} from './utils/habits';
 import {
   playAllDoneSound,
   playCheckSound,
@@ -146,13 +154,7 @@ export default function App() {
   }, [store.habits, store.logs, soundEnabled]);
 
   const handleSaveHabit = useCallback((habit: Habit) => {
-    setStore((prev) => {
-      const exists = prev.habits.some((h) => h.id === habit.id);
-      const nextHabits = exists
-        ? prev.habits.map((h) => (h.id === habit.id ? habit : h))
-        : [...prev.habits, habit];
-      return { ...prev, habits: nextHabits };
-    });
+    setStore((prev) => ({ ...prev, habits: upsertHabit(prev.habits, habit) }));
     playSaveSound(soundEnabled);
   }, [soundEnabled]);
 
@@ -168,20 +170,7 @@ export default function App() {
   }, [view, soundEnabled]);
 
   const removeHabitFromStore = useCallback((habitId: string) => {
-    setStore((prev) => {
-      const nextHabits = prev.habits.filter((h) => h.id !== habitId);
-      const nextLogs: HabitStore['logs'] = {};
-      for (const [dateKey, entry] of Object.entries(prev.logs)) {
-        if (habitId in entry) {
-          const rest = { ...entry };
-          delete rest[habitId];
-          if (Object.keys(rest).length > 0) nextLogs[dateKey] = rest;
-        } else {
-          nextLogs[dateKey] = entry;
-        }
-      }
-      return { ...prev, habits: nextHabits, logs: nextLogs };
-    });
+    setStore((prev) => removeHabitAndLogs(prev, habitId));
   }, []);
 
   const handleDeleteHabit = useCallback((habitId: string) => {

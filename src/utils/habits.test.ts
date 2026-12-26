@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import type { Habit, HabitLogs } from '../types/habit';
+import type { Habit, HabitLogs, HabitStore } from '../types/habit';
 import { addDays, getMonthMatrix, getWeekDates } from './dates';
 import {
   getBestStreak,
@@ -11,6 +11,8 @@ import {
   isHabitCompletedOn,
   stepHabitValue,
   toggleHabit,
+  removeHabitAndLogs,
+  upsertHabit,
 } from './habits';
 import { validateStore } from './storage';
 
@@ -149,4 +151,40 @@ test('validateStore rejects malformed JSON and sanitizes valid backups', () => {
   });
   assert.ok(muted);
   assert.equal(muted.settings.soundEnabled, false);
+});
+
+test('upsertHabit replaces an existing habit or appends a new one', () => {
+  const updated = { ...sampleBoolean, title: 'Evening walk' };
+  const replaced = upsertHabit([sampleBoolean, sampleMeasurable], updated);
+  assert.deepEqual(replaced.map((habit) => habit.id), ['walk', 'water']);
+  assert.equal(replaced[0].title, 'Evening walk');
+  assert.equal(sampleBoolean.title, 'Morning walk');
+
+  const added = upsertHabit([sampleBoolean], sampleMeasurable);
+  assert.deepEqual(added.map((habit) => habit.id), ['walk', 'water']);
+});
+
+test('removeHabitAndLogs removes only the selected habit and its log values', () => {
+  const store: HabitStore = {
+    version: 1,
+    habits: [sampleBoolean, sampleMeasurable],
+    logs: {
+      '2026-12-10': { walk: 1, water: 4 },
+      '2026-12-11': { walk: 1 },
+      '2026-12-12': { water: 6 },
+    },
+    settings: { theme: 'dark', weekStartsOn: 1, userName: 'Test', soundEnabled: true },
+  };
+
+  const result = removeHabitAndLogs(store, 'walk');
+
+  assert.deepEqual(result.habits.map((habit) => habit.id), ['water']);
+  assert.deepEqual(result.logs, {
+    '2026-12-10': { water: 4 },
+    '2026-12-12': { water: 6 },
+  });
+  assert.equal(result.logs['2026-12-12'], store.logs['2026-12-12']);
+  assert.deepEqual(result.settings, store.settings);
+  assert.equal(store.habits.length, 2);
+  assert.equal(store.logs['2026-12-11']?.walk, 1);
 });
