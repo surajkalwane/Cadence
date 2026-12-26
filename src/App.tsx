@@ -17,7 +17,7 @@ import { TodayView } from './components/TodayView';
 import { createSeedStore } from './data/seed';
 import { useOnlineStatus } from './hooks/useOnlineStatus';
 import { usePWAInstall } from './hooks/usePWAInstall';
-import type { AppSettings, AppView, Habit } from './types/habit';
+import type { AppSettings, AppView, Habit, HabitStore } from './types/habit';
 import { getTodayKey } from './utils/dates';
 import {
   getDaySummary,
